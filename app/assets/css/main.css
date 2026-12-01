@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/*
+  Tailwind CSS v4 design tokens. Everything below `@theme` generates utilities
+  (e.g. `--color-brand` -> `bg-brand` / `text-brand`, `--radius-card` -> `rounded-card`).
+  Put shared design values here instead of scattering magic values through markup.
+  https://tailwindcss.com/docs/theme
+*/
+@theme {
+  /* Brand & neutral palette (oklch; keep contrast accessible) */
+  --color-brand: oklch(0.62 0.19 256);
+  --color-brand-strong: oklch(0.52 0.2 256);
+  --color-ink: oklch(0.18 0.02 256);
+  --color-muted: oklch(0.45 0.02 256);
+  --color-surface: oklch(0.99 0 0);
+
+  /* Typography (@nuxt/fonts provides the actual font files) */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Shape */
+  --radius-card: 0.75rem;
+
+  /* Layout */
+  --container-app: 72rem;
+}
+
+/* Accessible keyboard focus ring, consistent app-wide. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  /* Respect users who prefer reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
